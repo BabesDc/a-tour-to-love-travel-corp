@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Tour To Love Travel Corp — Turning Your Travel Dreams to Reality</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue:      #1a7fc1;
+      --blue-dark: #135f94;
+      --blue-deep: #0d3f6e;
+      --orange:    #e87722;
+      --orange-lt: #f4a030;
+      --red:       #d93a1a;
+      --gold:      #f0c040;
+      --white:     #ffffff;
+      --offwhite:  #f5f9fd;
+      --text:      #1c2535;
+      --muted:     #5a6a80;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+    /* ══ LOGO IMG ══ */
+    .logo-img { height: 130px; width: auto; flex-shrink: 0; object-fit: contain; }
+    .logo-img-footer { height: 100px; width: auto; object-fit: contain; }
+
+    /* ══ TOP BAR ══ */
+    .topbar {
+      background: var(--blue-deep);
+      color: rgba(255,255,255,.75);
+      font-size: .78rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .45rem 2.5rem;
+      gap: 1rem;
+    }
+    .topbar-left { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .topbar a { color: var(--gold); text-decoration: none; }
+    .tb-item { display: flex; align-items: center; gap: .4rem; }
+
+    /* ══ NAV ══ */
+    nav {
+      position: sticky; top: 0; z-index: 999;
+      background: var(--white);
+      box-shadow: 0 2px 20px rgba(0,0,0,.1);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .75rem 2.5rem;
+    }
+
+    .brand { display: flex; align-items: center; gap: .8rem; text-decoration: none; }
+
+    .brand-text { line-height: 1.2; }
+    .brand-text .l1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--blue-deep);
+    }
+    .brand-text .l2 {
+      font-size: .65rem; font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 2px; text-transform: uppercase;
+    }
+    .brand-text .l3 {
+      font-size: .6rem; font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .nav-menu { display: flex; list-style: none; gap: 1.75rem; align-items: center; }
+    .nav-menu a {
+      color: var(--text); text-decoration: none;
+      font-size: .87rem; font-weight: 500;
+      position: relative; padding-bottom: 3px;
+      transition: color .2s;
+    }
+    .nav-menu a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--orange));
+      transition: width .25s;
+    }
+    .nav-menu a:hover { color: var(--blue); }
+    .nav-menu a:hover::after { width: 100%; }
+
+    .nav-book {
+      background: linear-gradient(135deg, var(--orange), var(--red)) !important;
+      color: var(--white) !important;
+      padding: .55rem 1.4rem !important;
+      border-radius: 25px !important;
+      font-weight: 700 !important;
+      box-shadow: 0 4px 14px rgba(232,119,34,.4);
+    }
+    .nav-book::after { display: none !important; }
+    .nav-book:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* ══ HERO ══ */
+    .hero {
+      position: relative; min-height: 94vh;
+      display: flex; align-items: center; overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(120deg, rgba(13,63,110,.92) 0%, rgba(26,127,193,.7) 50%, rgba(232,119,34,.3) 100%),
+        url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1800&q=85') center/cover no-repeat;
+    }
+
+    /* wave overlay bottom */
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0; height: 90px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90'%3E%3Cpath fill='%23ffffff' d='M0,60 C360,100 1080,0 1440,60 L1440,90 L0,90 Z'/%3E%3C/svg%3E") center/cover no-repeat;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 5rem 2.5rem 5rem 8vw;
+      max-width: 660px;
+    }
+
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(240,192,64,.15);
+      border: 1px solid rgba(240,192,64,.6);
+      color: var(--gold);
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: .4rem 1.1rem; border-radius: 25px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      color: var(--white); line-height: 1.1; margin-bottom: 1.25rem;
+    }
+    .hero h1 .hl { color: var(--gold); }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-style: italic;
+      color: var(--gold); margin-bottom: .75rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+    .hero-sub {
+      font-size: 1rem; color: rgba(255,255,255,.85);
+      line-height: 1.8; max-width: 500px; margin-bottom: .75rem;
+    }
+
+    .hero-hk {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: linear-gradient(135deg, var(--orange), var(--red));
+      color: var(--white); font-size: .8rem; font-weight: 700;
+      padding: .4rem 1rem; border-radius: 20px;
+      margin-bottom: 2rem; letter-spacing: .5px;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-orange {
+      background: linear-gradient(135deg, var(--orange), var(--red));
+      color: var(--white); padding: .9rem 2.2rem; border-radius: 30px;
+      text-decoration: none; font-weight: 700; font-size: .95rem;
+      box-shadow: 0 6px 20px rgba(232,119,34,.45);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-orange:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(232,119,34,.55); }
+
+    .btn-ghost {
+      border: 2px solid rgba(255,255,255,.75);
+      color: var(--white); padding: .9rem 2.2rem; border-radius: 30px;
+      text-decoration: none; font-weight: 600; font-size: .95rem;
+      transition: background .2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.15); }
+
+    /* ══ SEARCH BAR ══ */
+    .search-wrap {
+      display: flex; justify-content: center;
+      padding: 0 2rem; background: var(--white);
+    }
+
+    .search-box {
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 8px 40px rgba(0,0,0,.13);
+      padding: 1.75rem 2rem;
+      display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end;
+      max-width: 920px; width: 100%;
+      margin-top: -3rem; position: relative; z-index: 10;
+      border-top: 4px solid var(--blue);
+    }
+
+    .sf { flex: 1 1 160px; display: flex; flex-direction: column; gap: .3rem; }
+    .sf label { font-size: .7rem; font-weight: 700; color: var(--blue-deep); letter-spacing: 1px; text-transform: uppercase; }
+    .sf input, .sf select {
+      border: 1.5px solid #dde5ef; border-radius: 8px;
+      padding: .65rem .9rem; font-size: .88rem;
+      font-family: 'Poppins', sans-serif; color: var(--text);
+      outline: none; background: var(--white); transition: border-color .2s;
+    }
+    .sf input:focus, .sf select:focus { border-color: var(--blue); }
+
+    .search-btn {
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: var(--white); border: none;
+      padding: .7rem 1.75rem; border-radius: 8px;
+      font-size: .9rem; font-weight: 700;
+      font-family: 'Poppins', sans-serif; cursor: pointer;
+      transition: opacity .2s; white-space: nowrap;
+    }
+    .search-btn:hover { opacity: .9; }
+
+    /* ══ STATS ══ */
+    .stats-strip {
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 100%);
+      display: flex; justify-content: center; flex-wrap: wrap;
+      padding: 2.5rem 1rem;
+    }
+
+    .stat {
+      padding: 1rem 3rem; text-align: center;
+      border-right: 1px solid rgba(255,255,255,.15); color: var(--white);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-n {
+      font-family: 'Playfair Display', serif; font-size: 2.3rem;
+      font-weight: 800; color: var(--gold); line-height: 1;
+    }
+    .stat-l { font-size: .78rem; color: rgba(255,255,255,.65); margin-top: .35rem; }
+
+    /* ══ SECTION HELPERS ══ */
+    .section { padding: 5.5rem 2.5rem; }
+    .section-alt { background: var(--offwhite); }
+
+    .sec-eyebrow {
+      text-align: center; color: var(--orange);
+      font-size: .73rem; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase; margin-bottom: .5rem;
+    }
+    .sec-title {
+      text-align: center;
+      font-size: clamp(1.9rem, 3vw, 2.7rem); color: var(--blue-deep);
+      margin-bottom: .75rem;
+    }
+    .sec-sub {
+      text-align: center; color: var(--muted);
+      font-size: .93rem; line-height: 1.8;
+      max-width: 560px; margin: 0 auto 3.5rem;
+    }
+
+    /* ══ SERVICES ══ */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.75rem; max-width: 1140px; margin: 0 auto;
+    }
+
+    .svc-card {
+      background: var(--white); border-radius: 18px;
+      padding: 2.25rem 1.75rem;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 24px rgba(0,0,0,.07);
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      position: relative; overflow: hidden;
+    }
+
+    .svc-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+    }
+
+    .svc-card.c-blue::before   { background: linear-gradient(90deg, var(--blue), var(--blue-dark)); }
+    .svc-card.c-orange::before { background: linear-gradient(90deg, var(--orange), var(--red)); }
+    .svc-card.c-gold::before   { background: linear-gradient(90deg, var(--gold), var(--orange)); }
+    .svc-card.c-red::before    { background: linear-gradient(90deg, var(--red), var(--orange)); }
+    .svc-card.c-teal::before   { background: linear-gradient(90deg, #0d7377, #14a085); }
+    .svc-card.c-grape::before  { background: linear-gradient(90deg, #6c3483, #9b59b6); }
+
+    .svc-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-6px);
+      box-shadow: 0 14px 40px rgba(26,127,193,.15);
+    }
+
+    .svc-icon {
+      width: 62px; height: 62px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.75rem; margin-bottom: 1.25rem;
+    }
+
+    .si-blue   { background: rgba(26,127,193,.1); }
+    .si-orange { background: rgba(232,119,34,.1); }
+    .si-gold   { background: rgba(240,192,64,.12); }
+    .si-red    { background: rgba(217,58,26,.1); }
+    .si-teal   { background: rgba(13,115,119,.1); }
+    .si-grape  { background: rgba(108,52,131,.1); }
+
+    .svc-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--blue-deep); margin-bottom: .55rem;
+    }
+
+    .svc-card p { font-size: .87rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+
+    .svc-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tag {
+      font-size: .7rem; font-weight: 600;
+      padding: .25rem .7rem; border-radius: 12px;
+      background: var(--offwhite); color: var(--blue);
+      border: 1px solid #dde5ef;
+    }
+
+    /* ══ HK BANNER ══ */
+    .hk-banner {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--red) 50%, #8b0000 100%);
+      color: var(--white);
+      padding: 3rem 2.5rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+
+    .hk-banner::before {
+      content: '🏮';
+      position: absolute; left: 3rem; top: 50%;
+      transform: translateY(-50%);
+      font-size: 5rem; opacity: .15;
+    }
+
+    .hk-banner::after {
+      content: '🏮';
+      position: absolute; right: 3rem; top: 50%;
+      transform: translateY(-50%);
+      font-size: 5rem; opacity: .15;
+    }
+
+    .hk-inner { position: relative; z-index: 1; }
+    .hk-label {
+      display: inline-block;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.4);
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      padding: .35rem 1rem; border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+
+    .hk-banner h2 {
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      margin-bottom: .75rem; line-height: 1.2;
+    }
+
+    .hk-banner p { font-size: .95rem; opacity: .88; max-width: 580px; margin: 0 auto 1.5rem; line-height: 1.75; }
+
+    .hk-perks {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hk-perk {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.25);
+      padding: .5rem 1.1rem; border-radius: 25px;
+      font-size: .82rem; font-weight: 600;
+    }
+
+    /* ══ DESTINATIONS ══ */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem; max-width: 1140px; margin: 0 auto;
+    }
+
+    .dest-card {
+      border-radius: 18px; overflow: hidden;
+      background: var(--white);
+      box-shadow: 0 4px 24px rgba(0,0,0,.09);
+      transition: transform .28s, box-shadow .28s;
+    }
+    .dest-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(0,0,0,.15); }
+
+    .dest-img { position: relative; height: 210px; overflow: hidden; }
+    .dest-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+    .dest-card:hover .dest-img img { transform: scale(1.08); }
+
+    .dest-badge {
+      position: absolute; top: 13px; left: 13px;
+      padding: .28rem .8rem; border-radius: 18px;
+      font-size: .68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .bd-blue   { background: var(--blue);   color: #fff; }
+    .bd-orange { background: var(--orange); color: #fff; }
+    .bd-red    { background: var(--red);    color: #fff; }
+    .bd-gold   { background: var(--gold);   color: #333; }
+    .bd-teal   { background: #0d7377;       color: #fff; }
+    .bd-green  { background: #1e8449;       color: #fff; }
+    .bd-hk     { background: var(--red); color: #fff; }
+
+    .fav-btn {
+      position: absolute; top: 13px; right: 13px;
+      background: rgba(255,255,255,.9); border: none; cursor: pointer;
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .95rem; transition: transform .2s;
+    }
+    .fav-btn:hover { transform: scale(1.2); }
+
+    .dest-body { padding: 1.25rem 1.4rem 1.5rem; }
+    .dest-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: .4rem; }
+    .dest-country { font-size: .73rem; font-weight: 700; color: var(--orange); text-transform: uppercase; letter-spacing: .8px; }
+    .dest-rating { font-size: .8rem; font-weight: 700; color: var(--blue); }
+    .dest-body h3 { font-size: 1.15rem; color: var(--blue-deep); margin-bottom: .45rem; }
+    .dest-body p { font-size: .85rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+
+    .dest-info { display: flex; gap: .85rem; font-size: .75rem; color: var(--muted); margin-bottom: 1rem; flex-wrap: wrap; }
+    .dest-info span { display: flex; align-items: center; gap: .25rem; }
+
+    .dest-footer { display: flex; align-items: center; justify-content: space-between; padding-top: .9rem; border-top: 1px solid #eef2f7; }
+    .price { font-size: 1.25rem; font-weight: 800; color: var(--blue-deep); font-family: 'Playfair Display', serif; }
+    .price small { font-size: .73rem; font-weight: 400; color: var(--muted); font-family: 'Poppins', sans-serif; }
+
+    .btn-sm {
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: var(--white); padding: .52rem 1.2rem;
+      border-radius: 20px; text-decoration: none;
+      font-size: .8rem; font-weight: 700;
+      transition: opacity .2s, transform .2s;
+    }
+    .btn-sm:hover { opacity: .88; transform: translateY(-1px); }
+
+    /* ══ FEATURED PACKAGES ══ */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 2.5rem; max-width: 1140px; margin: 0 auto;
+    }
+
+    .pkg-card {
+      background: var(--white); border-radius: 20px;
+      box-shadow: 0 6px 32px rgba(0,0,0,.11);
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    .pkg-card:hover { border-color: var(--blue); transform: translateY(-6px); box-shadow: 0 18px 48px rgba(0,0,0,.15); }
+
+    .pkg-header {
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 100%);
+      padding: 1.5rem 1.75rem; position: relative; overflow: hidden;
+    }
+    .pkg-header::before {
+      content: ''; position: absolute; top: -30px; right: -30px;
+      width: 120px; height: 120px; border-radius: 50%;
+      background: rgba(255,255,255,.06);
+    }
+    .pkg-airline {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: .75rem;
+    }
+    .pkg-airline-badge {
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
+      color: var(--white); font-size: .7rem; font-weight: 700;
+      padding: .3rem .85rem; border-radius: 20px; letter-spacing: 1px;
+    }
+    .pkg-resume {
+      background: var(--gold); color: var(--blue-deep);
+      font-size: .68rem; font-weight: 800;
+      padding: .3rem .85rem; border-radius: 20px; letter-spacing: .5px;
+    }
+    .pkg-duration {
+      font-size: .78rem; font-weight: 700; color: var(--gold);
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: .35rem;
+    }
+    .pkg-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: var(--white); line-height: 1.15; margin-bottom: .5rem;
+    }
+    .pkg-title span { color: var(--gold); }
+    .pkg-visa {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: var(--red); color: var(--white);
+      font-size: .72rem; font-weight: 700;
+      padding: .3rem .9rem; border-radius: 20px;
+    }
+    .pkg-perks {
+      display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem;
+    }
+    .pkg-perk {
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.9); font-size: .7rem; font-weight: 600;
+      padding: .25rem .75rem; border-radius: 12px;
+    }
+
+    .pkg-body { padding: 1.5rem 1.75rem; }
+
+    .pkg-price-row {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 1.25rem; flex-wrap: wrap; gap: .5rem;
+    }
+    .pkg-price-label { font-size: .72rem; color: var(--muted); margin-bottom: .2rem; }
+    .pkg-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 800; color: var(--red); line-height: 1;
+    }
+    .pkg-price small { font-size: .8rem; color: var(--muted); font-family: 'Poppins', sans-serif; font-weight: 400; }
+    .pkg-date-box {
+      background: var(--offwhite); border-radius: 10px;
+      padding: .6rem 1rem; text-align: right;
+    }
+    .pkg-date-box .dl { font-size: .68rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .pkg-date-box .dv { font-size: .88rem; font-weight: 700; color: var(--blue-deep); }
+
+    .pkg-flight {
+      background: var(--offwhite); border-radius: 10px;
+      padding: .85rem 1rem; margin-bottom: 1.25rem;
+      font-size: .8rem; color: var(--muted);
+    }
+    .pkg-flight strong { color: var(--blue-deep); display: block; margin-bottom: .2rem; }
+    .pkg-flight .route { font-weight: 700; color: var(--blue); font-size: .82rem; }
+
+    .pkg-days-label {
+      font-size: .72rem; font-weight: 700; color: var(--orange);
+      text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: .75rem;
+    }
+
+    .pkg-days { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1.25rem; }
+
+    .pkg-day {
+      display: flex; gap: .85rem; align-items: flex-start;
+    }
+    .day-num {
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: var(--white); font-size: .68rem; font-weight: 700;
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .day-info {}
+    .day-route { font-size: .8rem; font-weight: 700; color: var(--blue-deep); }
+    .day-desc { font-size: .75rem; color: var(--muted); line-height: 1.55; margin-top: .15rem; }
+
+    .pkg-incl {
+      display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .incl-item, .excl-item {
+      display: flex; align-items: flex-start; gap: .4rem;
+      font-size: .76rem; color: var(--text); line-height: 1.5;
+    }
+    .incl-item::before { content: '✅'; font-size: .7rem; flex-shrink: 0; margin-top: 1px; }
+    .excl-item::before { content: '❌'; font-size: .7rem; flex-shrink: 0; margin-top: 1px; }
+
+    .pkg-excl-label, .pkg-incl-label {
+      font-size: .72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: .5rem; margin-top: .75rem;
+    }
+    .pkg-incl-label { color: #1e8449; }
+    .pkg-excl-label { color: var(--red); }
+
+    .pkg-departs {
+      background: rgba(26,127,193,.08); border: 1px solid rgba(26,127,193,.2);
+      border-radius: 8px; padding: .6rem 1rem;
+      font-size: .78rem; color: var(--blue-deep); margin-bottom: 1.25rem;
+    }
+    .pkg-departs strong { display: block; font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: .2rem; }
+
+    .pkg-book {
+      display: block; text-align: center;
+      background: linear-gradient(135deg, var(--orange), var(--red));
+      color: var(--white); padding: 1rem;
+      border-radius: 10px; text-decoration: none;
+      font-weight: 700; font-size: 1rem;
+      box-shadow: 0 4px 16px rgba(217,58,26,.3);
+      transition: opacity .2s, transform .2s;
+    }
+    .pkg-book:hover { opacity: .9; transform: translateY(-2px); }
+
+    @media (max-width: 640px) {
+      .pkg-grid { grid-template-columns: 1fr; }
+      .pkg-incl { grid-template-columns: 1fr; }
+    }
+
+    /* ══ DOMESTIC ══ */
+    .dom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+
+    .dom-card {
+      border-radius: 14px; overflow: hidden;
+      position: relative; height: 200px; cursor: pointer;
+      box-shadow: 0 4px 18px rgba(0,0,0,.13);
+      transition: transform .28s, box-shadow .28s;
+    }
+    .dom-card:hover { transform: scale(1.04); box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+
+    .dom-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .dom-card:hover img { transform: scale(1.08); }
+
+    .dom-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(13,63,110,.85) 0%, rgba(13,63,110,.2) 60%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1rem;
+    }
+
+    .dom-name { color: var(--white); font-weight: 700; font-size: .95rem; }
+    .dom-desc { color: rgba(255,255,255,.7); font-size: .75rem; margin-top: .2rem; }
+    .dom-from { color: var(--gold); font-size: .8rem; font-weight: 700; margin-top: .3rem; }
+
+    /* ══ ABOUT ══ */
+    .about-wrap {
+      display: flex; gap: 4rem; align-items: center;
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .about-imgs { flex: 1; position: relative; min-height: 420px; }
+
+    .about-main {
+      width: 78%; border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.15);
+      object-fit: cover; height: 380px;
+    }
+
+    .about-accent {
+      position: absolute; bottom: 0; right: 0;
+      width: 50%; height: 200px;
+      border-radius: 16px; object-fit: cover;
+      border: 5px solid var(--white);
+      box-shadow: 0 8px 24px rgba(0,0,0,.15);
+    }
+
+    .about-badge {
+      position: absolute; top: 20px; right: 0;
+      background: linear-gradient(135deg, var(--orange), var(--red));
+      color: var(--white); border-radius: 14px;
+      padding: .9rem 1.1rem; text-align: center;
+      box-shadow: 0 6px 20px rgba(232,119,34,.4);
+    }
+    .about-badge .num { font-size: 1.6rem; font-weight: 800; font-family: 'Playfair Display', serif; line-height: 1; }
+    .about-badge .lbl { font-size: .65rem; line-height: 1.3; margin-top: .25rem; opacity: .9; }
+
+    .about-text { flex: 1; }
+    .about-text .sec-eyebrow,
+    .about-text .sec-title { text-align: left; }
+    .about-text .sec-title { margin-bottom: 1.25rem; }
+
+    .about-text p { color: var(--muted); font-size: .93rem; line-height: 1.8; margin-bottom: 1rem; }
+
+    .about-checks { list-style: none; margin: 1.25rem 0 2rem; display: flex; flex-direction: column; gap: .65rem; }
+    .about-checks li { display: flex; align-items: center; gap: .65rem; font-size: .9rem; color: var(--text); font-weight: 500; }
+    .about-checks li::before {
+      content: '✓';
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: var(--white); width: 22px; height: 22px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: .72rem; font-weight: 700; flex-shrink: 0;
+    }
+
+    /* ══ GALLERY ══ */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      grid-template-rows: 210px 210px;
+      gap: 1rem; max-width: 1100px; margin: 0 auto;
+    }
+
+    .g-item { border-radius: 14px; overflow: hidden; }
+    .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .g-item:hover img { transform: scale(1.07); }
+    .g-item:nth-child(1) { grid-column: span 2; }
+    .g-item:nth-child(4) { grid-column: span 2; }
+
+    /* ══ REVIEWS ══ */
+    #reviews { background: linear-gradient(160deg, var(--blue-deep) 0%, var(--blue) 100%); }
+    #reviews .sec-title { color: var(--white); }
+    #reviews .sec-sub   { color: rgba(255,255,255,.6); }
+    #reviews .sec-eyebrow { color: var(--gold); }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+
+    .rc {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px; padding: 1.75rem;
+      transition: background .25s;
+    }
+    .rc:hover { background: rgba(255,255,255,.11); }
+
+    .rc-stars { color: var(--gold); font-size: .95rem; margin-bottom: .85rem; }
+    .rc p { font-size: .88rem; color: rgba(255,255,255,.83); line-height: 1.75; margin-bottom: 1.3rem; font-style: italic; }
+    .rc-author { display: flex; align-items: center; gap: .8rem; }
+    .rc-av {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), var(--red));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: var(--white); font-size: .88rem;
+      border: 2px solid var(--gold); flex-shrink: 0;
+    }
+    .rc-name { font-weight: 700; font-size: .9rem; color: var(--white); }
+    .rc-trip { font-size: .73rem; color: rgba(255,255,255,.5); margin-top: .1rem; }
+
+    /* ══ BOOKING ══ */
+    #book {
+      background:
+        linear-gradient(135deg, rgba(13,63,110,.95) 0%, rgba(26,127,193,.92) 100%),
+        url('https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=1400&q=80') center/cover no-repeat;
+      padding: 6rem 2.5rem; text-align: center;
+    }
+
+    #book .sec-title { color: var(--white); margin-bottom: 1rem; }
+    #book .sec-sub   { color: rgba(255,255,255,.75); max-width: 600px; }
+
+    .booking-card {
+      background: var(--white); border-radius: 20px;
+      padding: 2.5rem 2rem; max-width: 860px; margin: 0 auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+      border-top: 5px solid var(--orange);
+    }
+
+    .booking-card h3 {
+      font-size: 1.2rem; color: var(--blue-deep); margin-bottom: 1.5rem;
+      font-family: 'Poppins', sans-serif; font-weight: 700;
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .fg { display: flex; flex-direction: column; gap: .3rem; }
+    .fg label { font-size: .7rem; font-weight: 700; color: var(--blue-deep); letter-spacing: .8px; text-transform: uppercase; }
+    .fg input, .fg select, .fg textarea {
+      border: 1.5px solid #dde5ef; border-radius: 8px;
+      padding: .7rem 1rem; font-size: .88rem;
+      font-family: 'Poppins', sans-serif; color: var(--text);
+      outline: none; transition: border-color .2s; background: var(--white);
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--blue); }
+    .fg.full { grid-column: 1 / -1; }
+    .fg textarea { resize: vertical; min-height: 85px; }
+
+    .form-submit {
+      background: linear-gradient(135deg, var(--orange), var(--red));
+      color: var(--white); border: none; width: 100%;
+      padding: 1rem; border-radius: 10px;
+      font-size: 1rem; font-weight: 700;
+      font-family: 'Poppins', sans-serif; cursor: pointer;
+      transition: opacity .2s, transform .2s; margin-top: .5rem;
+    }
+    .form-submit:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* ══ NEWSLETTER ══ */
+    .newsletter {
+      background: var(--offwhite);
+      text-align: center; padding: 4rem 2rem;
+      border-top: 3px solid var(--blue);
+    }
+    .newsletter h2 { font-size: 1.8rem; color: var(--blue-deep); margin-bottom: .5rem; }
+    .newsletter p { color: var(--muted); margin-bottom: 1.75rem; font-size: .9rem; }
+    .nl-form { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; max-width: 480px; margin: 0 auto; }
+    .nl-form input {
+      flex: 1 1 220px; border: 1.5px solid #dde5ef;
+      border-radius: 8px; padding: .75rem 1rem;
+      font-family: 'Poppins', sans-serif; font-size: .9rem; outline: none;
+    }
+    .nl-form button {
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: var(--white); border: none;
+      padding: .75rem 1.75rem; border-radius: 8px;
+      font-weight: 700; font-family: 'Poppins', sans-serif; cursor: pointer;
+      transition: opacity .2s;
+    }
+    .nl-form button:hover { opacity: .88; }
+
+    /* ══ FOOTER ══ */
+    footer {
+      background: var(--blue-deep);
+      color: rgba(255,255,255,.55);
+      padding: 4rem 2.5rem 1.5rem;
+    }
+
+    .footer-inner {
+      display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.2fr;
+      gap: 3rem; max-width: 1100px; margin: 0 auto 3rem;
+    }
+
+    .fb-desc { font-size: .85rem; line-height: 1.75; margin-top: .9rem; max-width: 270px; }
+
+    .f-social { display: flex; gap: .6rem; margin-top: 1.25rem; }
+    .fsoc {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; text-decoration: none;
+      color: rgba(255,255,255,.7); transition: background .2s;
+    }
+    .fsoc:hover { background: var(--orange); color: #fff; }
+
+    .footer-col h4 { color: var(--white); font-size: .88rem; font-weight: 700; margin-bottom: 1.2rem; font-family: 'Poppins', sans-serif; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+    .footer-col ul a { color: rgba(255,255,255,.55); text-decoration: none; font-size: .83rem; transition: color .2s; }
+    .footer-col ul a:hover { color: var(--gold); }
+
+    .f-contact li { display: flex; align-items: flex-start; gap: .55rem; font-size: .83rem; color: rgba(255,255,255,.55); margin-bottom: .5rem; list-style: none; }
+    .f-contact li span:first-child { margin-top: 1px; flex-shrink: 0; }
+
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,.08); max-width: 1100px; margin: 0 auto 1.25rem; }
+    .footer-bottom { text-align: center; font-size: .78rem; color: rgba(255,255,255,.35); max-width: 1100px; margin: 0 auto; }
+    .footer-bottom span { color: var(--orange); }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 900px) {
+      .about-wrap { flex-direction: column; }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: auto; }
+      .g-item:nth-child(1), .g-item:nth-child(4) { grid-column: span 1; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: .7rem 1.25rem; }
+      .topbar { display: none; }
+      .nav-menu { display: none; }
+      .hero-content { padding: 2rem 1.5rem; }
+      .search-box { padding: 1.25rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .stat { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="tb-item">📞 <a href="tel:+6370017002">(02) 7001-7002</a> (Landline)</span>
+    <span class="tb-item">📱 <a href="tel:+639626283984">0962-628-3984</a> (Viber &amp; WhatsApp)</span>
+    <span class="tb-item">📧 <a href="mailto:atourtolovetravel@gmail.com">atourtolovetravel@gmail.com</a></span>
+  </div>
+  <span class="tb-item">📍 RM Suite 1270, Culmat Bldg., 1270 E. Rodriguez Sr. Ave., Brgy. Mariana, Quezon City 1102</span>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="brand" href="#">
+    <img src="logo.png" alt="A Tour To Love Travel Corp" class="logo-img" />
+  </a>
+  <ul class="nav-menu">
+    <li><a href="#featured">Hot Deals 🔥</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#international">International</a></li>
+    <li><a href="#domestic">Domestic</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="#book" class="nav-book">Book a Tour</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-pill">✈ Wholesaler of Continental Travel HKG LTD</div>
+    <h1>Fall in Love with<br/><span class="hl">Every Journey</span></h1>
+    <p class="hero-tagline">Turning Your Travel Dreams to Reality</p>
+    <p class="hero-sub">
+      A Tour To Love Travel Corp specializes in providing unparalleled travel experiences across the globe.
+      As a leading tour operator, we cater to adventurous souls and leisure travelers alike —
+      offering international &amp; domestic packages, airline ticketing, hotel accommodations, and more.
+    </p>
+    <div class="hero-hk">🏮 Proud Wholesaler of Hong Kong Tour Packages</div>
+    <div class="hero-btns">
+      <a href="#services" class="btn-orange">Explore Our Services</a>
+      <a href="#book" class="btn-ghost">Get a Free Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <div class="search-box">
+    <div class="sf">
+      <label>Tour Type</label>
+      <select>
+        <option>International Tour</option>
+        <option>Domestic Tour</option>
+        <option>Hong Kong Package</option>
+        <option>Custom Package</option>
+      </select>
+    </div>
+    <div class="sf">
+      <label>Destination</label>
+      <select>
+        <option value="">Select Destination</option>
+        <option>Hong Kong 🇭🇰</option>
+        <option>Japan 🇯🇵</option>
+        <option>Korea 🇰🇷</option>
+        <option>Singapore 🇸🇬</option>
+        <option>Europe Tour</option>
+        <option>Boracay 🇵🇭</option>
+        <option>Palawan 🇵🇭</option>
+        <option>Cebu 🇵🇭</option>
+        <option>Baguio 🇵🇭</option>
+      </select>
+    </div>
+    <div class="sf">
+      <label>Travel Date</label>
+      <input type="date" />
+    </div>
+    <div class="sf">
+      <label>Travelers</label>
+      <select>
+        <option>1 Person</option>
+        <option>2 People</option>
+        <option>3–5 People</option>
+        <option>6+ People</option>
+      </select>
+    </div>
+    <button class="search-btn">🔍 Search Tours</button>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat"><div class="stat-n">50+</div><div class="stat-l">Destinations</div></div>
+  <div class="stat"><div class="stat-n">15K+</div><div class="stat-l">Happy Travelers</div></div>
+  <div class="stat"><div class="stat-n">16</div><div class="stat-l">Years of Experience</div></div>
+  <div class="stat"><div class="stat-n">4.9★</div><div class="stat-l">Average Rating</div></div>
+  <div class="stat"><div class="stat-n">HK</div><div class="stat-l">Wholesale Partner</div></div>
+</div>
+
+<!-- FEATURED PACKAGES -->
+<section class="section" id="featured">
+  <p class="sec-eyebrow">🔥 Hot Deals — Resume Flights July 2, 2026</p>
+  <h2 class="sec-title">Featured Tour Packages</h2>
+  <p class="sec-sub">Exclusive packages via Air Macau — FREE China Group Visa &amp; FREE 32kg luggage included!</p>
+
+  <div class="pkg-grid">
+
+    <!-- PACKAGE 1: 4D3N -->
+    <div class="pkg-card">
+      <div class="pkg-header">
+        <div class="pkg-airline">
+          <span class="pkg-airline-badge">✈ AIR MACAU — Full Service Carrier</span>
+          <span class="pkg-resume">RESUME FLIGHTS JULY 2, 2026</span>
+        </div>
+        <div class="pkg-duration">4 Days 3 Nights</div>
+        <div class="pkg-title">Macau · <span>Zhuhai</span> · Shenzhen</div>
+        <div class="pkg-visa">🇨🇳 FREE! China Group Visa Included</div>
+        <div class="pkg-perks">
+          <span class="pkg-perk">🧳 FREE 1pc 32kg Luggage</span>
+          <span class="pkg-perk">🏨 Hotel w/ Breakfast</span>
+          <span class="pkg-perk">🍽 2 Lunches Included</span>
+          <span class="pkg-perk">🗺 English Speaking Guide</span>
+        </div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-price-row">
+          <div>
+            <div class="pkg-price-label">For as low as</div>
+            <div class="pkg-price">₱12,699 <small>/ person</small></div>
+          </div>
+          <div class="pkg-date-box">
+            <div class="dl">Starting</div>
+            <div class="dv">📅 July 02, 2026</div>
+            <div class="dl" style="margin-top:.3rem;">Aug–Sep + ₱1,300/pax</div>
+          </div>
+        </div>
+
+        <div class="pkg-flight">
+          <strong>✈ Flight Details (Air Macau)</strong>
+          <span class="route">MNL→MFM: NX951 | 15:10–17:40</span><br/>
+          <span class="route">MFM→MNL: NX952 | 11:20–14:10</span>
+        </div>
+
+        <div class="pkg-departs">
+          <strong>Departing Every</strong>
+          Monday · Tuesday · Thursday · Friday
+        </div>
+
+        <div class="pkg-days-label">4D3N Itinerary</div>
+        <div class="pkg-days">
+          <div class="pkg-day">
+            <div class="day-num">1</div>
+            <div class="day-info">
+              <div class="day-route">Manila – Macau – Zhuhai</div>
+              <div class="day-desc">Arrive Macau Airport · Visit Venetian Macao &amp; The Parisian · Night view of The Londoner Macao · Transfer to Hengqin Port, Zhuhai · Hotel check-in</div>
+            </div>
+          </div>
+          <div class="pkg-day">
+            <div class="day-num">2</div>
+            <div class="day-info">
+              <div class="day-route">Zhuhai – Shenzhen – Zhuhai <span style="color:var(--orange);font-size:.7rem;">(B/L)</span></div>
+              <div class="day-desc">Lianhuashan Park · RoboBus driverless vehicles · Shenzhen Bay Cultural Square · Gangxia North Metro (Eye of Shenzhen) · Ping An Finance Center · Return via Shenzhen–Zhongshan Link · Zhuhai Grand Theatre</div>
+            </div>
+          </div>
+          <div class="pkg-day">
+            <div class="day-num">3</div>
+            <div class="day-info">
+              <div class="day-route">Zhuhai <span style="color:var(--orange);font-size:.7rem;">(B/L)</span></div>
+              <div class="day-desc">Love Post Office · Zhuhai Grand Theatre (Sun &amp; Moon Shell) · Hengqin Aster Traditional Chinese Medicine Hall · Silk Culture Hall · Optional: Shijingshan Park + cable car + BBQ Buffet dinner</div>
+            </div>
+          </div>
+          <div class="pkg-day">
+            <div class="day-num">4</div>
+            <div class="day-info">
+              <div class="day-route">Zhuhai – Macau – Manila <span style="color:var(--orange);font-size:.7rem;">(B)</span></div>
+              <div class="day-desc">Hotel breakfast · Transfer to Macau Port · Airport transfer · Return flight to Manila 🏠 Home Sweet Home!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pkg-incl-label">✅ Inclusions</div>
+        <div class="pkg-incl">
+          <div class="incl-item">Roundtrip Airfare via Air Macau</div>
+          <div class="incl-item">1pc 32kg Check-in Luggage</div>
+          <div class="incl-item">Hotel Accommodation w/ Breakfast</div>
+          <div class="incl-item">2 Lunches at Local Restaurant</div>
+          <div class="incl-item">Tours &amp; Transfer per Itinerary</div>
+          <div class="incl-item">Admission Fees per Itinerary</div>
+          <div class="incl-item">English Speaking Tour Guide</div>
+          <div class="incl-item">FREE China Group Visa</div>
+        </div>
+
+        <div class="pkg-excl-label">❌ Exclusions</div>
+        <div class="pkg-incl">
+          <div class="excl-item">Airline Tax &amp; Fuel Surcharge ~₱5,800</div>
+          <div class="excl-item">PH Travel Tax ₱1,620/pax</div>
+          <div class="excl-item">Tipping: Guide &amp; Driver USD20/pax</div>
+          <div class="excl-item">Optional Tours USD100/pax</div>
+        </div>
+
+        <a href="#book" class="pkg-book">📩 Book Now — ₱12,699/person ✈</a>
+      </div>
+    </div>
+
+    <!-- PACKAGE 2: 5D4N -->
+    <div class="pkg-card">
+      <div class="pkg-header" style="background: linear-gradient(135deg, #7b1a0d 0%, var(--red) 50%, var(--orange) 100%);">
+        <div class="pkg-airline">
+          <span class="pkg-airline-badge">✈ AIR MACAU — Full Service Carrier</span>
+          <span class="pkg-resume">RESUME FLIGHTS JULY 2, 2026</span>
+        </div>
+        <div class="pkg-duration">5 Days 4 Nights</div>
+        <div class="pkg-title">Macau · <span>Zhuhai</span> · Guangzhou · Shenzhen</div>
+        <div class="pkg-visa">🇨🇳 FREE! China Group Visa Included</div>
+        <div class="pkg-perks">
+          <span class="pkg-perk">🧳 FREE 1pc 32kg Luggage</span>
+          <span class="pkg-perk">🏨 Hotel w/ Breakfast</span>
+          <span class="pkg-perk">🍽 3 Lunches Included</span>
+          <span class="pkg-perk">🗺 English Speaking Guide</span>
+        </div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-price-row">
+          <div>
+            <div class="pkg-price-label">For as low as</div>
+            <div class="pkg-price">₱13,999 <small>/ person</small></div>
+          </div>
+          <div class="pkg-date-box">
+            <div class="dl">Starting</div>
+            <div class="dv">📅 July 02, 2026</div>
+            <div class="dl" style="margin-top:.3rem;">Aug–Sep + ₱1,300/pax</div>
+          </div>
+        </div>
+
+        <div class="pkg-flight">
+          <strong>✈ Flight Details (Air Macau)</strong>
+          <span class="route">MNL→MFM: NX951 | 15:10–17:40</span><br/>
+          <span class="route">MFM→MNL: NX952 | 11:20–14:10</span>
+        </div>
+
+        <div class="pkg-departs">
+          <strong>Departing Every</strong>
+          Monday · Thursday · Friday · Sunday
+        </div>
+
+        <div class="pkg-days-label">5D4N Itinerary</div>
+        <div class="pkg-days">
+          <div class="pkg-day">
+            <div class="day-num">1</div>
+            <div class="day-info">
+              <div class="day-route">Manila – Macau – Zhuhai</div>
+              <div class="day-desc">Arrive Macau Airport · Visit Venetian Macao &amp; The Parisian · Night view of The Londoner Macao · Transfer to Hengqin Port, Zhuhai · Hotel check-in</div>
+            </div>
+          </div>
+          <div class="pkg-day">
+            <div class="day-num">2</div>
+            <div class="day-info">
+              <div class="day-route">Zhuhai – Guangzhou – Shenzhen <span style="color:var(--orange);font-size:.7rem;">(B/L)</span></div>
+              <div class="day-desc">Guangzhou Shipyard Slipway 1941 (Kengo Kuma) · Canton Tower exterior · Transfer to Shenzhen · Optional: Pearl River Night Cruise</div>
+            </div>
+          </div>
+          <div class="pkg-day">
+            <div class="day-num">3</div>
+            <div class="day-info">
+              <div class="day-route">Shenzhen – Zhuhai <span style="color:var(--orange);font-size:.7rem;">(B/L)</span></div>
+              <div class="day-desc">Jewelry Museum · Lianhuashan Park · RoboBus driverless vehicles · Shenzhen Bay Cultural Square · Eye of Shenzhen Metro Station · Return via Shenzhen–Zhongshan Link</div>
+            </div>
+          </div>
+          <div class="pkg-day">
+            <div class="day-num">4</div>
+            <div class="day-info">
+              <div class="day-route">Zhuhai <span style="color:var(--orange);font-size:.7rem;">(B/L)</span></div>
+              <div class="day-desc">Love Post Office · Hengqin Traditional Chinese Medicine Culture Hall · Silk Culture Hall · Optional: Shijingshan Park + cable car + BBQ Buffet dinner</div>
+            </div>
+          </div>
+          <div class="pkg-day">
+            <div class="day-num">5</div>
+            <div class="day-info">
+              <div class="day-route">Macau – Manila <span style="color:var(--orange);font-size:.7rem;">(B)</span></div>
+              <div class="day-desc">Hotel breakfast · Transfer to Macau Port · Airport transfer · Return flight to Manila 🏠 Home Sweet Home!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pkg-incl-label">✅ Inclusions</div>
+        <div class="pkg-incl">
+          <div class="incl-item">Roundtrip Airfare via Air Macau</div>
+          <div class="incl-item">1pc 32kg Check-in Luggage</div>
+          <div class="incl-item">Hotel Accommodation w/ Breakfast</div>
+          <div class="incl-item">3 Lunches at Local Restaurant</div>
+          <div class="incl-item">Tours &amp; Transfer per Itinerary</div>
+          <div class="incl-item">Admission Fees per Itinerary</div>
+          <div class="incl-item">English Speaking Tour Guide</div>
+          <div class="incl-item">FREE China Group Visa</div>
+        </div>
+
+        <div class="pkg-excl-label">❌ Exclusions</div>
+        <div class="pkg-incl">
+          <div class="excl-item">Airline Tax &amp; Fuel Surcharge ~₱5,800</div>
+          <div class="excl-item">PH Travel Tax ₱1,620/pax</div>
+          <div class="excl-item">Tipping: Guide &amp; Driver USD25/pax</div>
+          <div class="excl-item">Optional Tours USD100/pax</div>
+        </div>
+
+        <a href="#book" class="pkg-book">📩 Book Now — ₱13,999/person ✈</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section section-alt" id="services">
+  <p class="sec-eyebrow">What We Offer</p>
+  <h2 class="sec-title">Our Travel Services</h2>
+  <p class="sec-sub">From planning to arrival, we handle everything so you can travel with peace of mind.</p>
+
+  <div class="services-grid">
+
+    <div class="svc-card c-blue">
+      <div class="svc-icon si-blue">🌏</div>
+      <h3>International Tour Packages</h3>
+      <p>Fully guided and semi-guided international tours with hotel, airfare, transfers, and travel insurance included.</p>
+      <div class="svc-tags">
+        <span class="tag">Asia</span>
+        <span class="tag">Europe</span>
+        <span class="tag">Americas</span>
+        <span class="tag">Middle East</span>
+      </div>
+    </div>
+
+    <div class="svc-card c-orange">
+      <div class="svc-icon si-orange">🇵🇭</div>
+      <h3>Domestic Tour Packages</h3>
+      <p>Explore the best of the Philippines! Island-hopping, mountain adventures, cultural trips, and beach getaways.</p>
+      <div class="svc-tags">
+        <span class="tag">Boracay</span>
+        <span class="tag">Palawan</span>
+        <span class="tag">Cebu</span>
+        <span class="tag">Baguio</span>
+        <span class="tag">Siargao</span>
+      </div>
+    </div>
+
+    <div class="svc-card c-red">
+      <div class="svc-icon si-red">🏮</div>
+      <h3>Hong Kong Wholesale Packages</h3>
+      <p>As an official wholesaler of Hong Kong tour packages, we offer the best rates for Disneyland, Ocean Park, city tours, and more.</p>
+      <div class="svc-tags">
+        <span class="tag">Disneyland</span>
+        <span class="tag">Ocean Park</span>
+        <span class="tag">City Tour</span>
+        <span class="tag">Night Tour</span>
+      </div>
+    </div>
+
+    <div class="svc-card c-gold">
+      <div class="svc-icon si-gold">✈️</div>
+      <h3>Airline Ticketing</h3>
+      <p>Domestic and international airline tickets from all major carriers at competitive prices, with rebooking assistance.</p>
+      <div class="svc-tags">
+        <span class="tag">Economy</span>
+        <span class="tag">Business</span>
+        <span class="tag">First Class</span>
+        <span class="tag">Open-jaw</span>
+      </div>
+    </div>
+
+    <div class="svc-card c-teal">
+      <div class="svc-icon si-teal">🏨</div>
+      <h3>Hotel Accommodation</h3>
+      <p>We book hotels, resorts, serviced apartments, and boutique lodges worldwide — from budget to luxury 5-star stays.</p>
+      <div class="svc-tags">
+        <span class="tag">Budget</span>
+        <span class="tag">3-Star</span>
+        <span class="tag">4-Star</span>
+        <span class="tag">5-Star Luxury</span>
+      </div>
+    </div>
+
+    <div class="svc-card c-grape">
+      <div class="svc-icon si-grape">📄</div>
+      <h3>Visa Assistance</h3>
+      <p>Expert guidance and document preparation for tourist visas, including Japan, Korea, Schengen, US, and more.</p>
+      <div class="svc-tags">
+        <span class="tag">Japan</span>
+        <span class="tag">Korea</span>
+        <span class="tag">Schengen</span>
+        <span class="tag">US Visa</span>
+      </div>
+    </div>
+
+    <div class="svc-card c-blue">
+      <div class="svc-icon si-blue">🚌</div>
+      <h3>Airport Transfers & Tours</h3>
+      <p>Private and shared airport transfers, day tours, and sightseeing packages with professional English-speaking drivers.</p>
+      <div class="svc-tags">
+        <span class="tag">Private</span>
+        <span class="tag">Shared</span>
+        <span class="tag">Day Tours</span>
+      </div>
+    </div>
+
+    <div class="svc-card c-orange">
+      <div class="svc-icon si-orange">🛳️</div>
+      <h3>Cruise Packages</h3>
+      <p>Book luxury cruises through Asia, the Mediterranean, and the Caribbean — all-inclusive at unbeatable rates.</p>
+      <div class="svc-tags">
+        <span class="tag">Asia Pacific</span>
+        <span class="tag">Mediterranean</span>
+        <span class="tag">Caribbean</span>
+      </div>
+    </div>
+
+    <div class="svc-card c-gold">
+      <div class="svc-icon si-gold">💍</div>
+      <h3>Honeymoon & Special Occasions</h3>
+      <p>Romantic honeymoon getaways, anniversary trips, and milestone celebration packages crafted with love and care.</p>
+      <div class="svc-tags">
+        <span class="tag">Honeymoon</span>
+        <span class="tag">Anniversary</span>
+        <span class="tag">Birthdays</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HONG KONG BANNER -->
+<div class="hk-banner">
+  <div class="hk-inner">
+    <div class="hk-label">🏮 Official Partner</div>
+    <h2>Wholesaler of Hong Kong<br/>Tour Packages</h2>
+    <p>
+      As an authorized wholesaler, A Tour To Love Travel Corp brings you the most competitive
+      Hong Kong tour packages — Disneyland, Ocean Park, city sightseeing, dim sum experiences,
+      and more at wholesale rates you won't find anywhere else.
+    </p>
+    <div class="hk-perks">
+      <span class="hk-perk">🎡 Hong Kong Disneyland</span>
+      <span class="hk-perk">🐠 Ocean Park</span>
+      <span class="hk-perk">🌃 Night Tour & Harbour Cruise</span>
+      <span class="hk-perk">🥢 Dim Sum Experience</span>
+      <span class="hk-perk">🛍️ Shopping Tour</span>
+      <span class="hk-perk">🏙️ Macau Day Trip</span>
+    </div>
+    <a href="#book" class="btn-ghost">Inquire About Hong Kong Packages</a>
+  </div>
+</div>
+
+<!-- INTERNATIONAL DESTINATIONS -->
+<section class="section" id="international">
+  <p class="sec-eyebrow">International Packages</p>
+  <h2 class="sec-title">Explore the World With Us</h2>
+  <p class="sec-sub">Handpicked international tour packages with guaranteed departures from Manila.</p>
+
+  <div class="grid-3">
+
+    <div class="dest-card">
+      <div class="dest-img">
+        <img src="https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=700&q=80" alt="Hong Kong" />
+        <span class="dest-badge bd-red">🏮 Wholesale</span>
+        <button class="fav-btn">🤍</button>
+      </div>
+      <div class="dest-body">
+        <div class="dest-meta">
+          <span class="dest-country">🇭🇰 Hong Kong</span>
+          <span class="dest-rating">⭐ 4.9</span>
+        </div>
+        <h3>Hong Kong Discovery Tour</h3>
+        <p>Victoria Peak, Disneyland, Ocean Park, Tian Tan Buddha, and the famous Temple Street Night Market.</p>
+        <div class="dest-info">
+          <span>🗓 5D4N</span><span>👥 Min 2 Pax</span><span>🏨 4-Star</span>
+        </div>
+        <div class="dest-footer">
+          <div class="price">₱18,900 <small>/ person</small></div>
+          <a href="#book" class="btn-sm">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <div class="dest-img">
+        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=700&q=80" alt="Japan" />
+        <span class="dest-badge bd-blue">Bestseller</span>
+        <button class="fav-btn">🤍</button>
+      </div>
+      <div class="dest-body">
+        <div class="dest-meta">
+          <span class="dest-country">🇯🇵 Japan</span>
+          <span class="dest-rating">⭐ 4.9</span>
+        </div>
+        <h3>Japan Cherry Blossom Tour</h3>
+        <p>Tokyo, Kyoto, Osaka and Mount Fuji — experience Japan at its most beautiful during sakura season.</p>
+        <div class="dest-info">
+          <span>🗓 7D6N</span><span>👥 Min 10 Pax</span><span>🏨 3–4 Star</span>
+        </div>
+        <div class="dest-footer">
+          <div class="price">₱55,000 <small>/ person</small></div>
+          <a href="#book" class="btn-sm">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <div class="dest-img">
+        <img src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=700&q=80" alt="Korea" />
+        <span class="dest-badge bd-orange">Top Pick</span>
+        <button class="fav-btn">🤍</button>
+      </div>
+      <div class="dest-body">
+        <div class="dest-meta">
+          <span class="dest-country">🇰🇷 South Korea</span>
+          <span class="dest-rating">⭐ 4.8</span>
+        </div>
+        <h3>Seoul & Jeju Explorer</h3>
+        <p>Gyeongbokgung Palace, K-pop culture, Jeju Island, Everland Theme Park, and Korean BBQ nights.</p>
+        <div class="dest-info">
+          <span>🗓 6D5N</span><span>👥 Min 10 Pax</span><span>🏨 4-Star</span>
+        </div>
+        <div class="dest-footer">
+          <div class="price">₱48,000 <small>/ person</small></div>
+          <a href="#book" class="btn-sm">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <div class="dest-img">
+        <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=700&q=80" alt="Singapore" />
+        <span class="dest-badge bd-teal">Family Fave</span>
+        <button class="fav-btn">🤍</button>
+      </div>
+      <div class="dest-body">
+        <div class="dest-meta">
+          <span class="dest-country">🇸🇬 Singapore</span>
+          <span class="dest-rating">⭐ 4.8</span>
+        </div>
+        <h3>Singapore & Universal Studios</h3>
+        <p>Gardens by the Bay, Sentosa Island, Universal Studios, Marina Bay Sands light show and more.</p>
+        <div class="dest-info">
+          <span>🗓 5D4N</span><span>👥 Min 2 Pax</span><span>🏨 4-Star</span>
+        </div>
+        <div class="dest-footer">
+          <div class="price">₱35,000 <small>/ person</small></div>
+          <a href="#book" class="btn-sm">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <div class="dest-img">
+        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=700&q=80" alt="Europe" />
+        <span class="dest-badge bd-gold">Premium</span>
+        <button class="fav-btn">🤍</button>
+      </div>
+      <div class="dest-body">
+        <div class="dest-meta">
+          <span class="dest-country">🇪🇺 Europe</span>
+          <span class="dest-rating">⭐ 5.0</span>
+        </div>
+        <h3>European Grand Tour</h3>
+        <p>Paris, Rome, Barcelona, Amsterdam, and Prague — a sweeping tour across Europe's most iconic cities.</p>
+        <div class="dest-info">
+          <span>🗓 14D13N</span><span>👥 Min 15 Pax</span><span>🏨 4-Star</span>
+        </div>
+        <div class="dest-footer">
+          <div class="price">₱120,000 <small>/ person</small></div>
+          <a href="#book" class="btn-sm">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <div class="dest-img">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700&q=80" alt="Dubai" />
+        <span class="dest-badge bd-blue">Luxury</span>
+        <button class="fav-btn">🤍</button>
+      </div>
+      <div class="dest-body">
+        <div class="dest-meta">
+          <span class="dest-country">🇦🇪 Dubai / UAE</span>
+          <span class="dest-rating">⭐ 4.9</span>
+        </div>
+        <h3>Dubai Splendor Tour</h3>
+        <p>Burj Khalifa, desert safari, Dubai Mall, Palm Jumeirah, and Abu Dhabi day trip — pure luxury.</p>
+        <div class="dest-info">
+          <span>🗓 6D5N</span><span>👥 Min 2 Pax</span><span>🏨 5-Star</span>
+        </div>
+        <div class="dest-footer">
+          <div class="price">₱58,000 <small>/ person</small></div>
+          <a href="#book" class="btn-sm">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DOMESTIC -->
+<section class="section section-alt" id="domestic">
+  <p class="sec-eyebrow">Domestic Packages</p>
+  <h2 class="sec-title">Discover the Philippines</h2>
+  <p class="sec-sub">From pristine beaches to mountain highlands — explore the best of our beautiful archipelago.</p>
+
+  <div class="dom-grid">
+    <div class="dom-card">
+      <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=600&q=80" alt="Boracay" />
+      <div class="dom-overlay">
+        <div class="dom-name">Boracay</div>
+        <div class="dom-desc">White Beach Paradise</div>
+        <div class="dom-from">From ₱8,500/pax</div>
+      </div>
+    </div>
+    <div class="dom-card">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Palawan" />
+      <div class="dom-overlay">
+        <div class="dom-name">Palawan</div>
+        <div class="dom-desc">El Nido & Underground River</div>
+        <div class="dom-from">From ₱9,800/pax</div>
+      </div>
+    </div>
+    <div class="dom-card">
+      <img src="https://images.unsplash.com/photo-1559628233-100c798642af?w=600&q=80" alt="Cebu" />
+      <div class="dom-overlay">
+        <div class="dom-name">Cebu</div>
+        <div class="dom-desc">Oslob & Kawasan Falls</div>
+        <div class="dom-from">From ₱7,500/pax</div>
+      </div>
+    </div>
+    <div class="dom-card">
+      <img src="https://images.unsplash.com/photo-1501426026826-31c667bdf23d?w=600&q=80" alt="Baguio" />
+      <div class="dom-overlay">
+        <div class="dom-name">Baguio & La Union</div>
+        <div class="dom-desc">Summer Capital Escape</div>
+        <div class="dom-from">From ₱4,500/pax</div>
+      </div>
+    </div>
+    <div class="dom-card">
+      <img src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=600&q=80" alt="Siargao" />
+      <div class="dom-overlay">
+        <div class="dom-name">Siargao</div>
+        <div class="dom-desc">Surfing & Island Hopping</div>
+        <div class="dom-from">From ₱10,500/pax</div>
+      </div>
+    </div>
+    <div class="dom-card">
+      <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&q=80" alt="Batanes" />
+      <div class="dom-overlay">
+        <div class="dom-name">Batanes</div>
+        <div class="dom-desc">Rolling Hills & Stone Houses</div>
+        <div class="dom-from">From ₱14,500/pax</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-wrap">
+    <div class="about-imgs">
+      <img class="about-main" src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=700&q=80" alt="Travel" />
+      <img class="about-accent" src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=500&q=80" alt="Team" />
+      <div class="about-badge">
+        <div class="num">16+</div>
+        <div class="lbl">Years of<br/>Experience</div>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <p class="sec-eyebrow">Who We Are</p>
+      <h2 class="sec-title">Your Trusted Partner<br/>in Every Journey</h2>
+      <p>
+        <strong>A Tour To Love Travel Corp</strong>, a wholesaler of <strong>Continental Travel HKG LTD</strong>,
+        specializes in providing unparalleled travel experiences across the globe. As a leading tour operator,
+        we cater to adventurous souls and leisure travelers alike.
+      </p>
+      <p>
+        A proudly Filipino, family-owned corporation incorporated in <strong>2024</strong>, our team brings
+        <strong>more than two decades of expertise</strong> in handling Asian packages — from Hong Kong and Macau
+        to Japan, Korea, Singapore, and beyond. Led by General Manager <strong>Ms. Babes T. Dela Cruz</strong>,
+        we turn your travel dreams to reality.
+      </p>
+      <ul class="about-checks">
+        <li>Licensed by the Department of Tourism (DOT)</li>
+        <li>Authorized Wholesaler of Hong Kong Tour Packages</li>
+        <li>IATA-Accredited Travel Agency</li>
+        <li>Over 15,000 happy travelers served</li>
+        <li>Guaranteed departures with NO hidden charges</li>
+        <li>Available via Viber &amp; WhatsApp: +63 968 541 2753</li>
+      </ul>
+      <a href="#book" class="btn-orange">Book Your Tour Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section section-alt" id="gallery">
+  <p class="sec-eyebrow">Travel Memories</p>
+  <h2 class="sec-title">Captured With Love</h2>
+  <p class="sec-sub">Real moments from real adventures taken by our happy travelers around the world.</p>
+
+  <div class="gallery-grid">
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&q=80" alt="Travel" /></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?w=600&q=80" alt="Asia" /></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=600&q=80" alt="Beach" /></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=800&q=80" alt="Europe" /></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Mountain" /></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Landscape" /></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <p class="sec-eyebrow">Guest Stories</p>
+  <h2 class="sec-title">Loved by Our Travelers</h2>
+  <p class="sec-sub">Here's what our guests say about traveling with A Tour To Love Travel Corp.</p>
+
+  <div class="review-grid">
+    <div class="rc">
+      <div class="rc-stars">★★★★★</div>
+      <p>"The Hong Kong package was amazing! Ms. Babes and her team handled everything — Disneyland, Ocean Park, hotels, and transfers. Best rates I found anywhere!"</p>
+      <div class="rc-author">
+        <div class="rc-av">MR</div>
+        <div><div class="rc-name">Maria Reyes</div><div class="rc-trip">Hong Kong Discovery Tour</div></div>
+      </div>
+    </div>
+    <div class="rc">
+      <div class="rc-stars">★★★★★</div>
+      <p>"We booked our Japan tour and it was perfectly organized. Flights, hotels, guided tours — everything was seamless. No stress, just pure enjoyment!"</p>
+      <div class="rc-author">
+        <div class="rc-av">JP</div>
+        <div><div class="rc-name">Jose &amp; Perla Santos</div><div class="rc-trip">Japan Cherry Blossom Tour</div></div>
+      </div>
+    </div>
+    <div class="rc">
+      <div class="rc-stars">★★★★★</div>
+      <p>"Our family trip to Palawan was unforgettable. The team arranged everything including the island-hopping and the kids loved every minute of it!"</p>
+      <div class="rc-author">
+        <div class="rc-av">LC</div>
+        <div><div class="rc-name">Liza &amp; Carlo Cruz</div><div class="rc-trip">Palawan Family Package</div></div>
+      </div>
+    </div>
+    <div class="rc">
+      <div class="rc-stars">★★★★★</div>
+      <p>"I messaged Ms. Babes on Viber and within the hour she already had an itinerary ready for our Korea trip. Super responsive and professional!"</p>
+      <div class="rc-author">
+        <div class="rc-av">AG</div>
+        <div><div class="rc-name">Ana Garcia</div><div class="rc-trip">Seoul &amp; Jeju Explorer</div></div>
+      </div>
+    </div>
+    <div class="rc">
+      <div class="rc-stars">★★★★★</div>
+      <p>"The European Grand Tour was a dream come true. A Tour To Love gave us the best value — no hidden charges, no surprises, just pure travel joy."</p>
+      <div class="rc-author">
+        <div class="rc-av">RM</div>
+        <div><div class="rc-name">Roberto Mendoza</div><div class="rc-trip">European Grand Tour</div></div>
+      </div>
+    </div>
+    <div class="rc">
+      <div class="rc-stars">★★★★★</div>
+      <p>"Boracay with my barkada was so easy to book! Great rates, great hotel, and the team gave us tips we couldn't find online. Highly recommended!"</p>
+      <div class="rc-author">
+        <div class="rc-av">KB</div>
+        <div><div class="rc-name">Kristine Bautista</div><div class="rc-trip">Boracay Barkada Package</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book">
+  <h2 class="sec-title">Start Your Journey Today</h2>
+  <p class="sec-sub">
+    Fill in the form below and Ms. Babes T. Dela Cruz or our team will contact you within 24 hours
+    with a personalized, no-obligation quote.
+  </p>
+
+  <div class="booking-card">
+    <h3>✈ Request a Free Travel Quote</h3>
+    <form onsubmit="submitForm(event)">
+      <div class="form-grid">
+        <div class="fg">
+          <label>First Name</label>
+          <input type="text" placeholder="Juan" required />
+        </div>
+        <div class="fg">
+          <label>Last Name</label>
+          <input type="text" placeholder="dela Cruz" required />
+        </div>
+        <div class="fg">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@email.com" required />
+        </div>
+        <div class="fg">
+          <label>Phone / Viber / WhatsApp</label>
+          <input type="tel" placeholder="+63 912 345 6789" />
+        </div>
+        <div class="fg">
+          <label>Tour Type</label>
+          <select>
+            <option>International Tour Package</option>
+            <option>Domestic Tour Package</option>
+            <option>Hong Kong Wholesale Package</option>
+            <option>Airline Ticketing Only</option>
+            <option>Hotel Accommodation Only</option>
+            <option>Visa Assistance</option>
+            <option>Honeymoon / Special Package</option>
+            <option>Custom Package</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Preferred Destination</label>
+          <select>
+            <option value="">Select destination...</option>
+            <option>Hong Kong 🇭🇰</option>
+            <option>Japan 🇯🇵</option>
+            <option>South Korea 🇰🇷</option>
+            <option>Singapore 🇸🇬</option>
+            <option>Europe</option>
+            <option>Dubai / UAE 🇦🇪</option>
+            <option>Boracay 🇵🇭</option>
+            <option>Palawan 🇵🇭</option>
+            <option>Cebu 🇵🇭</option>
+            <option>Baguio 🇵🇭</option>
+            <option>Siargao 🇵🇭</option>
+            <option>Other / Custom</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Preferred Travel Date</label>
+          <input type="date" />
+        </div>
+        <div class="fg">
+          <label>Number of Travelers</label>
+          <select>
+            <option>1 Person</option>
+            <option>2 People</option>
+            <option>3–5 People</option>
+            <option>6–10 People</option>
+            <option>11–20 People (Group)</option>
+            <option>20+ People (Large Group)</option>
+          </select>
+        </div>
+        <div class="fg full">
+          <label>Special Requests or Notes</label>
+          <textarea placeholder="Honeymoon setup, dietary requirements, accessibility needs, specific hotels or attractions..."></textarea>
+        </div>
+      </div>
+      <button class="form-submit" type="submit" id="submitBtn">
+        Send My Free Quote Request ✈
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <h2>Get Exclusive Travel Deals</h2>
+  <p>Subscribe and be the first to know about our promo fares, new tour packages, and limited-time offers.</p>
+  <form class="nl-form" onsubmit="subscribeNL(event)">
+    <input type="email" placeholder="Your email address" required />
+    <button type="submit" id="nlBtn">Subscribe</button>
+  </form>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div>
+        <img src="logo.png" alt="A Tour To Love Travel Corp" class="logo-img-footer" style="border-radius: 10px;" />
+      </div>
+      <p class="fb-desc" style="font-style:italic; color:var(--gold); font-size:.88rem; margin-bottom:.5rem;">
+        "Turning Your Travel Dreams to Reality"
+      </p>
+      <p class="fb-desc">
+        A wholesaler of Continental Travel HKG LTD. Family-owned corporation incorporated in 2024 with 20+ years of expertise in Asian tour packages. Based in Quezon City, Philippines.
+      </p>
+      <div class="f-social">
+        <a class="fsoc" href="#" title="Facebook">f</a>
+        <a class="fsoc" href="#" title="Instagram">📷</a>
+        <a class="fsoc" href="#" title="Viber">📲</a>
+        <a class="fsoc" href="#" title="WhatsApp">💬</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="#services">International Tours</a></li>
+        <li><a href="#services">Domestic Tours</a></li>
+        <li><a href="#services">Hong Kong Packages</a></li>
+        <li><a href="#services">Airline Ticketing</a></li>
+        <li><a href="#services">Hotel Accommodation</a></li>
+        <li><a href="#services">Visa Assistance</a></li>
+        <li><a href="#services">Cruise Packages</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Destinations</h4>
+      <ul>
+        <li><a href="#international">Hong Kong 🇭🇰</a></li>
+        <li><a href="#international">Japan 🇯🇵</a></li>
+        <li><a href="#international">Korea 🇰🇷</a></li>
+        <li><a href="#international">Singapore 🇸🇬</a></li>
+        <li><a href="#domestic">Boracay 🇵🇭</a></li>
+        <li><a href="#domestic">Palawan 🇵🇭</a></li>
+        <li><a href="#domestic">Cebu 🇵🇭</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul class="f-contact">
+        <li><span>👤</span><span>Babes T. Dela Cruz<br/><em style="font-size:.75rem;opacity:.7;">General Manager</em></span></li>
+        <li><span>📞</span><span><a href="tel:+6370017002" style="color:var(--gold);text-decoration:none;">(02) 7001-7002</a><br/><em style="font-size:.75rem;opacity:.7;">Landline</em></span></li>
+        <li><span>📱</span><span><a href="tel:+639626283984" style="color:var(--gold);text-decoration:none;">0962-628-3984</a><br/><em style="font-size:.75rem;opacity:.7;">Viber &amp; WhatsApp</em></span></li>
+        <li><span>📧</span><span><a href="mailto:atourtolovetravel@gmail.com" style="color:var(--gold);text-decoration:none;">atourtolovetravel@gmail.com</a></span></li>
+        <li><span>📍</span><span>RM Suite 1270, Culmat Building<br/>1270 Eulogio Rodriguez Sr. Avenue<br/>Brgy. Mariana, Quezon City 1102<br/>Metro Manila, Philippines</span></li>
+        <li><span>🕐</span><span>Mon–Sat, 9:00 AM – 6:00 PM</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="footer-divider" />
+  <div class="footer-bottom">
+    © 2026 A Tour To Love Travel Corp. All rights reserved. &nbsp;|&nbsp; Turning Your Travel Dreams to Reality &nbsp;|&nbsp; Made with <span>❤</span> for every traveler.
+  </div>
+</footer>
+
+<script>
+  // Wishlist toggle
+  document.querySelectorAll('.fav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.textContent = btn.textContent.trim() === '🤍' ? '❤️' : '🤍';
+    });
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Booking form
+  function submitForm(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = '✅ Sent! We\'ll contact you via Viber/WhatsApp within 24 hours.';
+    btn.style.background = '#1e8449';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Send My Free Quote Request ✈';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 5000);
+  }
+
+  // Newsletter
+  function subscribeNL(e) {
+    e.preventDefault();
+    const btn = document.getElementById('nlBtn');
+    btn.textContent = '✓ Subscribed!';
+    btn.style.background = '#1e8449';
+    setTimeout(() => { btn.textContent = 'Subscribe'; btn.style.background = ''; e.target.reset(); }, 3000);
+  }
+
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.boxShadow =
+      window.scrollY > 60 ? '0 4px 24px rgba(0,0,0,.18)' : '0 2px 20px rgba(0,0,0,.1)';
+  });
+</script>
+</body>
+</html>

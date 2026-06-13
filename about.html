@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — A Tour To Love Travel Corp | Turning Your Travel Dreams to Reality</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue:      #1a7fc1;
+      --blue-dark: #135f94;
+      --blue-deep: #0d3f6e;
+      --orange:    #e87722;
+      --red:       #d93a1a;
+      --gold:      #f0c040;
+      --white:     #ffffff;
+      --offwhite:  #f5f9fd;
+      --text:      #1c2535;
+      --muted:     #5a6a80;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+    /* ══ TOP BAR ══ */
+    .topbar {
+      background: var(--blue-deep);
+      color: rgba(255,255,255,.75);
+      font-size: .78rem;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .45rem 2.5rem; gap: 1rem;
+    }
+    .topbar-left { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .topbar a { color: var(--gold); text-decoration: none; }
+
+    /* ══ NAV ══ */
+    nav {
+      position: sticky; top: 0; z-index: 999;
+      background: var(--white);
+      box-shadow: 0 2px 20px rgba(0,0,0,.1);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .75rem 2.5rem;
+    }
+
+    .brand { display: flex; align-items: center; text-decoration: none; }
+    .logo-img { height: 130px; width: auto; object-fit: contain; }
+
+    .nav-menu { display: flex; list-style: none; gap: 1.75rem; align-items: center; }
+    .nav-menu a {
+      color: var(--text); text-decoration: none;
+      font-size: .87rem; font-weight: 500;
+      position: relative; padding-bottom: 3px; transition: color .2s;
+    }
+    .nav-menu a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--orange));
+      transition: width .25s;
+    }
+    .nav-menu a:hover { color: var(--blue); }
+    .nav-menu a:hover::after, .nav-menu a.active::after { width: 100%; }
+    .nav-menu a.active { color: var(--blue); font-weight: 700; }
+
+    .nav-book {
+      background: linear-gradient(135deg, var(--orange), var(--red)) !important;
+      color: var(--white) !important;
+      padding: .55rem 1.4rem !important;
+      border-radius: 25px !important;
+      font-weight: 700 !important;
+      box-shadow: 0 4px 14px rgba(232,119,34,.4);
+    }
+    .nav-book::after { display: none !important; }
+
+    /* ══ PAGE HERO ══ */
+    .page-hero {
+      position: relative;
+      padding: 7rem 2.5rem 5rem;
+      background:
+        linear-gradient(135deg, rgba(13,63,110,.92) 0%, rgba(26,127,193,.8) 60%, rgba(232,119,34,.4) 100%),
+        url('https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1600&q=85') center/cover no-repeat;
+      text-align: center; color: var(--white);
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0; height: 70px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70'%3E%3Cpath fill='%23ffffff' d='M0,40 C360,80 1080,0 1440,40 L1440,70 L0,70 Z'/%3E%3C/svg%3E") center/cover no-repeat;
+      z-index: 1;
+    }
+
+    .breadcrumb {
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+      font-size: .78rem; color: rgba(255,255,255,.7);
+      margin-bottom: 1rem; letter-spacing: .5px;
+    }
+    .breadcrumb a { color: var(--gold); text-decoration: none; }
+    .breadcrumb span { opacity: .5; }
+
+    .page-hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      margin-bottom: 1rem; line-height: 1.15;
+    }
+    .page-hero h1 em { color: var(--gold); font-style: normal; }
+
+    .page-hero p {
+      font-size: 1rem; opacity: .88; max-width: 560px;
+      margin: 0 auto; line-height: 1.8;
+    }
+
+    /* ══ SECTION HELPERS ══ */
+    .section { padding: 5rem 2.5rem; }
+    .section-alt { background: var(--offwhite); }
+
+    .sec-eyebrow {
+      color: var(--orange); font-size: .73rem; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase; margin-bottom: .5rem;
+    }
+    .sec-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--blue-deep);
+      margin-bottom: .85rem; line-height: 1.2;
+    }
+    .text-center { text-align: center; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .max-600 { max-width: 600px; }
+    .max-1100 { max-width: 1100px; }
+
+    .sec-sub {
+      color: var(--muted); font-size: .93rem;
+      line-height: 1.8; margin-bottom: 3rem;
+    }
+
+    /* ══ STORY SECTION ══ */
+    .story-wrap {
+      display: flex; gap: 5rem; align-items: center;
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .story-imgs { flex: 1; position: relative; min-height: 440px; }
+
+    .story-main {
+      width: 80%; border-radius: 20px;
+      object-fit: cover; height: 400px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.15);
+    }
+
+    .story-accent {
+      position: absolute; bottom: 0; right: 0;
+      width: 52%; height: 210px;
+      border-radius: 16px; object-fit: cover;
+      border: 5px solid var(--white);
+      box-shadow: 0 8px 24px rgba(0,0,0,.14);
+    }
+
+    .story-badge {
+      position: absolute; top: 20px; right: 0;
+      background: linear-gradient(135deg, var(--orange), var(--red));
+      color: var(--white); border-radius: 14px;
+      padding: 1rem 1.2rem; text-align: center;
+      box-shadow: 0 6px 22px rgba(232,119,34,.4);
+      min-width: 100px;
+    }
+    .story-badge .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 800; line-height: 1;
+    }
+    .story-badge .lbl { font-size: .68rem; line-height: 1.4; margin-top: .3rem; opacity: .9; }
+
+    .story-text { flex: 1; }
+    .story-text .sec-eyebrow { display: block; }
+
+    .story-text p {
+      color: var(--muted); font-size: .94rem;
+      line-height: 1.85; margin-bottom: 1.1rem;
+    }
+
+    .story-text strong { color: var(--blue-deep); }
+
+    .highlight-box {
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue));
+      color: var(--white); border-radius: 14px;
+      padding: 1.5rem 1.75rem; margin: 1.5rem 0;
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .highlight-box .hb-icon { font-size: 2rem; flex-shrink: 0; }
+    .highlight-box h4 {
+      font-family: 'Poppins', sans-serif;
+      font-size: .95rem; font-weight: 700; margin-bottom: .35rem;
+      color: var(--gold);
+    }
+    .highlight-box p { font-size: .88rem; opacity: .88; line-height: 1.7; margin: 0; color: var(--white); }
+
+    /* ══ MILESTONES ══ */
+    .milestones {
+      background: linear-gradient(160deg, var(--blue-deep) 0%, var(--blue) 100%);
+      padding: 5rem 2.5rem;
+    }
+
+    .milestones .sec-eyebrow { color: var(--gold); }
+    .milestones .sec-title   { color: var(--white); }
+    .milestones .sec-sub     { color: rgba(255,255,255,.6); }
+
+    .timeline {
+      max-width: 860px; margin: 0 auto;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute; left: 50%; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--gold), var(--orange), var(--red));
+      transform: translateX(-50%);
+    }
+
+    .tl-item {
+      display: flex; gap: 2rem; margin-bottom: 3rem;
+      align-items: flex-start;
+    }
+
+    .tl-item:nth-child(even) { flex-direction: row-reverse; }
+
+    .tl-content {
+      flex: 1; background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 14px; padding: 1.5rem 1.75rem;
+      transition: background .25s;
+    }
+    .tl-content:hover { background: rgba(255,255,255,.13); }
+
+    .tl-year {
+      color: var(--gold); font-size: .78rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: .4rem;
+    }
+
+    .tl-content h4 {
+      font-family: 'Poppins', sans-serif; font-weight: 700;
+      font-size: 1rem; color: var(--white); margin-bottom: .4rem;
+    }
+
+    .tl-content p { font-size: .87rem; color: rgba(255,255,255,.72); line-height: 1.7; }
+
+    .tl-dot {
+      width: 50px; height: 50px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--orange), var(--red));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 0 0 4px rgba(240,192,64,.25);
+      position: relative; z-index: 1;
+      margin-top: .5rem;
+    }
+
+    /* ══ VALUES ══ */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.75rem; max-width: 1100px; margin: 0 auto;
+    }
+
+    .val-card {
+      background: var(--white); border-radius: 18px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 4px 22px rgba(0,0,0,.08);
+      border-top: 4px solid transparent;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .val-card:hover { transform: translateY(-6px); box-shadow: 0 14px 36px rgba(0,0,0,.13); }
+
+    .val-card.v1 { border-top-color: var(--blue); }
+    .val-card.v2 { border-top-color: var(--orange); }
+    .val-card.v3 { border-top-color: var(--red); }
+    .val-card.v4 { border-top-color: var(--gold); }
+
+    .val-icon {
+      width: 60px; height: 60px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; margin-bottom: 1.1rem;
+    }
+    .vi1 { background: rgba(26,127,193,.1); }
+    .vi2 { background: rgba(232,119,34,.1); }
+    .vi3 { background: rgba(217,58,26,.1); }
+    .vi4 { background: rgba(240,192,64,.12); }
+
+    .val-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--blue-deep); margin-bottom: .5rem;
+    }
+    .val-card p { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ══ STATS ══ */
+    .stats-strip {
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue));
+      display: flex; justify-content: center; flex-wrap: wrap;
+      padding: 2.5rem 1rem;
+    }
+    .stat {
+      padding: 1.25rem 3rem; text-align: center;
+      border-right: 1px solid rgba(255,255,255,.15); color: var(--white);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-n {
+      font-family: 'Playfair Display', serif; font-size: 2.3rem;
+      font-weight: 800; color: var(--gold); line-height: 1;
+    }
+    .stat-l { font-size: .78rem; color: rgba(255,255,255,.65); margin-top: .35rem; }
+
+    /* ══ TEAM ══ */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 2rem; max-width: 1000px; margin: 0 auto;
+    }
+
+    .team-card {
+      background: var(--white); border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 22px rgba(0,0,0,.09);
+      text-align: center;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .team-card:hover { transform: translateY(-6px); box-shadow: 0 14px 36px rgba(0,0,0,.14); }
+
+    .team-avatar {
+      height: 160px;
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+
+    .team-body { padding: 1.5rem 1.25rem; }
+    .team-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--blue-deep); margin-bottom: .25rem;
+    }
+    .team-role {
+      font-size: .78rem; font-weight: 700;
+      color: var(--orange); text-transform: uppercase;
+      letter-spacing: 1.2px; margin-bottom: .75rem;
+    }
+    .team-body p { font-size: .85rem; color: var(--muted); line-height: 1.65; }
+
+    /* ══ ASIA EXPERTISE ══ */
+    .asia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1.25rem; max-width: 1100px; margin: 0 auto;
+    }
+
+    .asia-item {
+      background: var(--white); border-radius: 14px;
+      padding: 1.5rem 1rem; text-align: center;
+      box-shadow: 0 3px 16px rgba(0,0,0,.07);
+      border: 2px solid transparent;
+      transition: border-color .22s, transform .22s, box-shadow .22s;
+      cursor: default;
+    }
+    .asia-item:hover {
+      border-color: var(--blue);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(26,127,193,.13);
+    }
+
+    .asia-flag { font-size: 2.2rem; margin-bottom: .6rem; display: block; }
+    .asia-name { font-size: .88rem; font-weight: 700; color: var(--blue-deep); margin-bottom: .2rem; }
+    .asia-years { font-size: .73rem; color: var(--orange); font-weight: 600; }
+
+    /* ══ CTA ══ */
+    .cta-section {
+      background:
+        linear-gradient(135deg, rgba(13,63,110,.94) 0%, rgba(26,127,193,.92) 100%),
+        url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1400&q=80') center/cover no-repeat;
+      padding: 5rem 2.5rem; text-align: center; color: var(--white);
+    }
+    .cta-section h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 1rem; }
+    .cta-section p { font-size: .95rem; opacity: .85; max-width: 540px; margin: 0 auto 2rem; line-height: 1.8; }
+
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-orange {
+      background: linear-gradient(135deg, var(--orange), var(--red));
+      color: var(--white); padding: .9rem 2.2rem; border-radius: 30px;
+      text-decoration: none; font-weight: 700; font-size: .95rem;
+      box-shadow: 0 6px 20px rgba(232,119,34,.45);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-orange:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(232,119,34,.55); }
+
+    .btn-ghost {
+      border: 2px solid rgba(255,255,255,.75);
+      color: var(--white); padding: .9rem 2.2rem; border-radius: 30px;
+      text-decoration: none; font-weight: 600; font-size: .95rem;
+      transition: background .2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.15); }
+
+    /* ══ FOOTER ══ */
+    footer {
+      background: var(--blue-deep);
+      color: rgba(255,255,255,.55);
+      padding: 4rem 2.5rem 1.5rem;
+    }
+
+    .footer-inner {
+      display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.2fr;
+      gap: 3rem; max-width: 1100px; margin: 0 auto 3rem;
+    }
+
+    .fb-desc { font-size: .85rem; line-height: 1.75; margin-top: .9rem; max-width: 270px; }
+
+    .f-social { display: flex; gap: .6rem; margin-top: 1.25rem; }
+    .fsoc {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; text-decoration: none;
+      color: rgba(255,255,255,.7); transition: background .2s;
+    }
+    .fsoc:hover { background: var(--orange); color: #fff; }
+
+    .footer-col h4 { color: var(--white); font-size: .88rem; font-weight: 700; margin-bottom: 1.2rem; font-family: 'Poppins', sans-serif; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+    .footer-col ul a { color: rgba(255,255,255,.55); text-decoration: none; font-size: .83rem; transition: color .2s; }
+    .footer-col ul a:hover { color: var(--gold); }
+
+    .f-contact li { display: flex; align-items: flex-start; gap: .55rem; font-size: .83rem; color: rgba(255,255,255,.55); margin-bottom: .5rem; list-style: none; }
+
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,.08); max-width: 1100px; margin: 0 auto 1.25rem; }
+    .footer-bottom { text-align: center; font-size: .78rem; color: rgba(255,255,255,.35); max-width: 1100px; margin: 0 auto; }
+    .footer-bottom span { color: var(--orange); }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 900px) {
+      .story-wrap { flex-direction: column; }
+      .story-imgs { min-height: 300px; width: 100%; }
+      .timeline::before { left: 24px; }
+      .tl-item, .tl-item:nth-child(even) { flex-direction: column; padding-left: 70px; }
+      .tl-dot { position: absolute; left: 0; }
+      .timeline { position: relative; padding-left: 0; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: .7rem 1.25rem; }
+      .topbar { display: none; }
+      .nav-menu { display: none; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .stat { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>📞 <a href="tel:+6370017002">(02) 7001-7002</a> (Landline)</span>
+    <span>📱 <a href="tel:+639626283984">0962-628-3984</a> (Viber &amp; WhatsApp)</span>
+    <span>📧 <a href="mailto:atourtolovetravel@gmail.com">atourtolovetravel@gmail.com</a></span>
+  </div>
+  <span>📍 RM Suite 1270, Culmat Bldg., 1270 E. Rodriguez Sr. Ave., Brgy. Mariana, Quezon City 1102</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="A Tour To Love Travel Corp" class="logo-img" />
+  </a>
+  <ul class="nav-menu">
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#international">International</a></li>
+    <li><a href="index.html#domestic">Domestic</a></li>
+    <li><a href="about.html" class="active">About Us</a></li>
+    <li><a href="index.html#reviews">Reviews</a></li>
+    <li><a href="index.html#book" class="nav-book">Book a Tour</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span>/</span>
+    <span style="color:#fff;">About Us</span>
+  </div>
+  <h1>About <em>A Tour To Love</em><br/>Travel Corp</h1>
+  <p>A family-owned travel corporation with over two decades of expertise in Asian tour packages — now serving the world with love.</p>
+  <p style="margin-top:.75rem; font-family:'Playfair Display',serif; font-size:1.15rem; font-style:italic; color:var(--gold);">"Turning Your Travel Dreams to Reality"</p>
+</div>
+
+<!-- STORY -->
+<section class="section">
+  <div class="story-wrap">
+    <div class="story-imgs">
+      <img class="story-main"
+        src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=700&q=80"
+        alt="Our Story" />
+      <img class="story-accent"
+        src="https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?w=500&q=80"
+        alt="Family Travel" />
+      <div class="story-badge">
+        <div class="num">20+</div>
+        <div class="lbl">Years of<br/>Asian Tour<br/>Expertise</div>
+      </div>
+    </div>
+
+    <div class="story-text">
+      <span class="sec-eyebrow">Our Story</span>
+      <h2 class="sec-title">A Family's Passion<br/>Turned Into a Legacy</h2>
+
+      <p>
+        <strong>A Tour To Love Travel Corp</strong>, a wholesaler of <strong>Continental Travel HKG LTD</strong>,
+        is a proudly <strong>Filipino, family-owned corporation</strong> officially incorporated in <strong>2024</strong>
+        — but the passion behind it spans far longer. Our founding family has been actively involved in the travel
+        and tourism industry for <strong>more than two decades</strong>, building deep expertise in crafting
+        exceptional Asian tour packages for Filipino travelers.
+      </p>
+
+      <p>
+        Long before we became a formal corporation, our family was already connecting people
+        to the wonders of Asia — from the neon-lit streets of Hong Kong and the cherry
+        blossom gardens of Japan, to the cultural heartland of China and the pristine
+        islands of Southeast Asia. That wealth of hands-on experience is the foundation
+        on which A Tour To Love Travel Corp was built.
+      </p>
+
+      <div class="highlight-box">
+        <div class="hb-icon">🏮</div>
+        <div>
+          <h4>Authorized Wholesaler of Hong Kong Tour Packages</h4>
+          <p>Our longstanding relationship with Hong Kong suppliers gives our clients access to
+          exclusive wholesale rates for Disneyland, Ocean Park, city tours, Macau day trips, and more —
+          rates you simply cannot find elsewhere.</p>
+        </div>
+      </div>
+
+      <p>
+        Incorporated in 2024, we formalized what our family has always done — share the joy of
+        travel. Led by <strong>Ms. Babes T. Dela Cruz</strong> as General Manager, our team
+        combines decades of industry knowledge with a warm, personal approach to travel planning.
+        Every itinerary we craft carries a piece of our family's love for exploration.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat"><div class="stat-n">2024</div><div class="stat-l">Year Incorporated</div></div>
+  <div class="stat"><div class="stat-n">20+</div><div class="stat-l">Years in Asian Tours</div></div>
+  <div class="stat"><div class="stat-n">15K+</div><div class="stat-l">Happy Travelers</div></div>
+  <div class="stat"><div class="stat-n">50+</div><div class="stat-l">Destinations</div></div>
+  <div class="stat"><div class="stat-n">4.9★</div><div class="stat-l">Average Rating</div></div>
+</div>
+
+<!-- ASIA EXPERTISE -->
+<section class="section section-alt">
+  <div class="text-center mx-auto max-600" style="margin-bottom: 3rem;">
+    <p class="sec-eyebrow">Our Specialty</p>
+    <h2 class="sec-title">20+ Years of Asian Tour Expertise</h2>
+    <p class="sec-sub mx-auto max-600">
+      We have spent over two decades mastering the destinations, suppliers, culture, and logistics
+      of Asia — so your trip runs flawlessly from start to finish.
+    </p>
+  </div>
+
+  <div class="asia-grid">
+    <div class="asia-item">
+      <span class="asia-flag">🇭🇰</span>
+      <div class="asia-name">Hong Kong</div>
+      <div class="asia-years">Wholesale Partner</div>
+    </div>
+    <div class="asia-item">
+      <span class="asia-flag">🇯🇵</span>
+      <div class="asia-name">Japan</div>
+      <div class="asia-years">20+ Years</div>
+    </div>
+    <div class="asia-item">
+      <span class="asia-flag">🇰🇷</span>
+      <div class="asia-name">South Korea</div>
+      <div class="asia-years">20+ Years</div>
+    </div>
+    <div class="asia-item">
+      <span class="asia-flag">🇸🇬</span>
+      <div class="asia-name">Singapore</div>
+      <div class="asia-years">20+ Years</div>
+    </div>
+    <div class="asia-item">
+      <span class="asia-flag">🇨🇳</span>
+      <div class="asia-name">China</div>
+      <div class="asia-years">20+ Years</div>
+    </div>
+    <div class="asia-item">
+      <span class="asia-flag">🇹🇭</span>
+      <div class="asia-name">Thailand</div>
+      <div class="asia-years">20+ Years</div>
+    </div>
+    <div class="asia-item">
+      <span class="asia-flag">🇹🇼</span>
+      <div class="asia-name">Taiwan</div>
+      <div class="asia-years">20+ Years</div>
+    </div>
+    <div class="asia-item">
+      <span class="asia-flag">🇲🇴</span>
+      <div class="asia-name">Macau</div>
+      <div class="asia-years">Wholesale Partner</div>
+    </div>
+    <div class="asia-item">
+      <span class="asia-flag">🇻🇳</span>
+      <div class="asia-name">Vietnam</div>
+      <div class="asia-years">20+ Years</div>
+    </div>
+    <div class="asia-item">
+      <span class="asia-flag">🇲🇾</span>
+      <div class="asia-name">Malaysia</div>
+      <div class="asia-years">20+ Years</div>
+    </div>
+    <div class="asia-item">
+      <span class="asia-flag">🇮🇩</span>
+      <div class="asia-name">Indonesia / Bali</div>
+      <div class="asia-years">20+ Years</div>
+    </div>
+    <div class="asia-item">
+      <span class="asia-flag">🇦🇪</span>
+      <div class="asia-name">Dubai / UAE</div>
+      <div class="asia-years">Expanding</div>
+    </div>
+  </div>
+</section>
+
+<!-- MILESTONES TIMELINE -->
+<section class="milestones">
+  <div class="text-center mx-auto max-600" style="margin-bottom: 3.5rem;">
+    <p class="sec-eyebrow">Our Journey</p>
+    <h2 class="sec-title" style="color:#fff;">From Family Passion<br/>to Incorporated Corp</h2>
+    <p class="sec-sub mx-auto max-600" style="margin-bottom:0;">
+      Decades of travel expertise brought together under one trusted brand.
+    </p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-content">
+        <div class="tl-year">Early 2000s</div>
+        <h4>Where It All Began</h4>
+        <p>Our founding family began organizing Asian tour packages for friends and colleagues — Hong Kong, Japan, and China were the very first destinations we mastered.</p>
+      </div>
+      <div class="tl-dot">🌏</div>
+      <div style="flex:1;"></div>
+    </div>
+
+    <div class="tl-item">
+      <div style="flex:1;"></div>
+      <div class="tl-dot">🏮</div>
+      <div class="tl-content">
+        <div class="tl-year">2005 – 2010</div>
+        <h4>Hong Kong Wholesale Partnership</h4>
+        <p>We established our wholesale partnership with Hong Kong tour operators, giving us access to exclusive rates for Disneyland, Ocean Park, and major attractions.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-content">
+        <div class="tl-year">2010 – 2018</div>
+        <h4>Expanding Across Asia</h4>
+        <p>Korea, Singapore, Taiwan, Thailand, Vietnam, Bali, and Malaysia were added to our portfolio. Over 10,000 travelers placed their trust in us during this period.</p>
+      </div>
+      <div class="tl-dot">✈️</div>
+      <div style="flex:1;"></div>
+    </div>
+
+    <div class="tl-item">
+      <div style="flex:1;"></div>
+      <div class="tl-dot">🇵🇭</div>
+      <div class="tl-content">
+        <div class="tl-year">2018 – 2023</div>
+        <h4>Domestic Tours & Philippines Focus</h4>
+        <p>We expanded into domestic tour packages across the Philippines — Boracay, Palawan, Cebu, Siargao, and more — serving thousands of local travelers.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-content">
+        <div class="tl-year">2024</div>
+        <h4>Official Incorporation</h4>
+        <p><strong style="color:var(--gold);">A Tour To Love Travel Corp</strong> is officially incorporated as a family-owned corporation in the Philippines, formalizing two decades of travel expertise under one trusted brand — led by General Manager Ms. Babes T. Dela Cruz.</p>
+      </div>
+      <div class="tl-dot">🏢</div>
+      <div style="flex:1;"></div>
+    </div>
+
+    <div class="tl-item">
+      <div style="flex:1;"></div>
+      <div class="tl-dot">🌟</div>
+      <div class="tl-content">
+        <div class="tl-year">Today & Beyond</div>
+        <h4>Serving the World With Love</h4>
+        <p>Now offering international and domestic tours, airline ticketing, hotel accommodations, visa assistance, cruise packages, and honeymoon specials — all backed by 20+ years of passion.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CORE VALUES -->
+<section class="section section-alt">
+  <div class="text-center mx-auto max-600" style="margin-bottom: 3rem;">
+    <p class="sec-eyebrow">What Drives Us</p>
+    <h2 class="sec-title">Our Core Values</h2>
+    <p class="sec-sub mx-auto max-600">
+      These are the principles our family has lived by for over two decades — and the promise we make to every traveler we serve.
+    </p>
+  </div>
+
+  <div class="values-grid">
+    <div class="val-card v1">
+      <div class="val-icon vi1">❤️</div>
+      <h3>Travel With Love</h3>
+      <p>Every tour we craft is handled with genuine care. We treat every traveler like family because — as a family business — that's exactly who we are.</p>
+    </div>
+    <div class="val-card v2">
+      <div class="val-icon vi2">🤝</div>
+      <h3>Integrity & Honesty</h3>
+      <p>No hidden charges, no surprises. We believe in transparent pricing and honest communication from your first inquiry to your safe return home.</p>
+    </div>
+    <div class="val-card v3">
+      <div class="val-icon vi3">🏆</div>
+      <h3>Excellence in Service</h3>
+      <p>Over two decades of experience means we've refined every detail — from hotel selection to airport transfers — to deliver the best travel experience possible.</p>
+    </div>
+    <div class="val-card v4">
+      <div class="val-icon vi4">🌏</div>
+      <h3>Deep Asian Expertise</h3>
+      <p>Asia is our home territory. Our longstanding supplier relationships and on-the-ground knowledge ensure you get the most authentic and rewarding trips.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="section">
+  <div class="text-center mx-auto max-600" style="margin-bottom: 3rem;">
+    <p class="sec-eyebrow">Meet the Team</p>
+    <h2 class="sec-title">Family-Led, Traveler-Focused</h2>
+    <p class="sec-sub mx-auto max-600">
+      Behind every great trip is a dedicated team that cares. Our family brings decades of combined travel expertise to every booking.
+    </p>
+  </div>
+
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">👩‍💼</div>
+      <div class="team-body">
+        <div class="team-name">Babes T. Dela Cruz</div>
+        <div class="team-role">General Manager &amp; Founder</div>
+        <p>With over 20 years in the travel industry and a passion for connecting people to Asia's most beautiful destinations, Ms. Babes leads A Tour To Love Travel Corp with heart and expertise.</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background: linear-gradient(135deg, var(--orange), var(--red));">👨‍👩‍👧‍👦</div>
+      <div class="team-body">
+        <div class="team-name">The Dela Cruz Family</div>
+        <div class="team-role">Operations &amp; Support</div>
+        <p>A family-owned corporation at its core — every member of our team shares the same values: love for travel, dedication to service, and a commitment to making your journey perfect.</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background: linear-gradient(135deg, #0d7377, #14a085);">🗺️</div>
+      <div class="team-body">
+        <div class="team-name">Our Travel Specialists</div>
+        <div class="team-role">Tour Planning &amp; Booking</div>
+        <p>Our experienced travel specialists are available via Viber and WhatsApp to answer your questions, build custom itineraries, and ensure every detail of your trip is perfect.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Ready to Travel With Us?</h2>
+  <p>Join thousands of happy travelers who have trusted A Tour To Love Travel Corp to deliver the journey of their dreams. Let's plan yours today.</p>
+  <div class="cta-btns">
+    <a href="index.html#book" class="btn-orange">Book a Tour Now</a>
+    <a href="index.html#services" class="btn-ghost">View Our Services</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <img src="logo.png" alt="A Tour To Love Travel Corp" style="height:52px;width:auto;border-radius:8px;" />
+      <p style="font-style:italic; color:var(--gold); font-size:.88rem; margin-top:.6rem; margin-bottom:.4rem;">"Turning Your Travel Dreams to Reality"</p>
+      <p class="fb-desc">
+        A wholesaler of Continental Travel HKG LTD. Family-owned corporation incorporated in 2024 with 20+ years of expertise in Asian tour packages. Based in Quezon City, Philippines.
+      </p>
+      <div class="f-social">
+        <a class="fsoc" href="#" title="Facebook">f</a>
+        <a class="fsoc" href="#" title="Instagram">📷</a>
+        <a class="fsoc" href="#" title="Viber">📲</a>
+        <a class="fsoc" href="#" title="WhatsApp">💬</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="index.html#services">International Tours</a></li>
+        <li><a href="index.html#services">Domestic Tours</a></li>
+        <li><a href="index.html#services">Hong Kong Packages</a></li>
+        <li><a href="index.html#services">Airline Ticketing</a></li>
+        <li><a href="index.html#services">Hotel Accommodation</a></li>
+        <li><a href="index.html#services">Visa Assistance</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="index.html#international">International Destinations</a></li>
+        <li><a href="index.html#domestic">Domestic Destinations</a></li>
+        <li><a href="index.html#reviews">Guest Reviews</a></li>
+        <li><a href="index.html#book">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul class="f-contact">
+        <li><span>👤</span><span>Babes T. Dela Cruz — General Manager</span></li>
+        <li><span>📞</span><span><a href="tel:+6370017002" style="color:var(--gold);text-decoration:none;">(02) 7001-7002</a> (Landline)</span></li>
+        <li><span>📱</span><span><a href="tel:+639626283984" style="color:var(--gold);text-decoration:none;">0962-628-3984</a> (Viber &amp; WhatsApp)</span></li>
+        <li><span>📧</span><span><a href="mailto:atourtolovetravel@gmail.com" style="color:var(--gold);text-decoration:none;">atourtolovetravel@gmail.com</a></span></li>
+        <li><span>📍</span><span>RM Suite 1270, Culmat Building<br/>1270 Eulogio Rodriguez Sr. Avenue<br/>Brgy. Mariana, Quezon City 1102<br/>Metro Manila, Philippines</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="footer-divider" />
+  <div class="footer-bottom">
+    © 2026 A Tour To Love Travel Corp. All rights reserved. &nbsp;|&nbsp; Turning Your Travel Dreams to Reality &nbsp;|&nbsp; Made with <span>❤</span> for every traveler.
+  </div>
+</footer>
+
+<script>
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 60 ? '0 4px 24px rgba(0,0,0,.18)' : '0 2px 20px rgba(0,0,0,.1)';
+  });
+</script>
+
+</body>
+</html>
